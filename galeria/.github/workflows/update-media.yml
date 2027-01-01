@@ -1,0 +1,44 @@
+name: Update media.json
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'zbrojownia/**'
+      - 'galeria/**'
+      - 'szkolenia/**'
+
+permissions:
+  contents: write
+
+jobs:
+  build-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate media.json
+        run: |
+          node -e '
+            const fs = require("fs");
+            const dirs = ["zbrojownia", "galeria", "szkolenia"];
+            const exts = /\.(jpe?g|png|webp|gif)$/i;
+            const out = {};
+            for (const d of dirs) {
+              if (!fs.existsSync(d)) { out[d] = []; continue; }
+              out[d] = fs.readdirSync(d)
+                .filter(f => exts.test(f))
+                .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+            }
+            fs.writeFileSync("media.json", JSON.stringify(out, null, 2) + "\n");
+          '
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add media.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update media.json [skip ci]"
+            git push
+          fi
