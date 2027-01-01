@@ -1,30 +1,11 @@
 ﻿{
     "zbrojownia":  [
-                       "zbrojownia/1.jpg",
-                       "zbrojownia/10.jpg",
-                       "zbrojownia/11.jpg",
-                       "zbrojownia/3.jpg",
-                       "zbrojownia/4.jpg",
-                       "zbrojownia/5.jpg",
-                       "zbrojownia/6.jpg",
-                       "zbrojownia/7.jpg",
-                       "zbrojownia/7d22b4fd-d58a-4da1-9c1f-00fbfa2ca4af.jpg",
-                       "zbrojownia/8.jpg",
-                       "zbrojownia/9.jpg"
+
                    ],
     "galeria":  [
-                    "galeria/1.jpg",
-                    "galeria/2.jpg",
-                    "galeria/3.jpg",
-                    "galeria/4.jpg",
-                    "galeria/5.jpg",
-                    "galeria/6.jpg",
-                    "galeria/9.jpg"
+
                 ],
     "szkolenia":  [
-                      "szkolenia/1.jpg",
-                      "szkolenia/2.jpg",
-                      "szkolenia/3.jpg",
-                      "szkolenia/4.jpg"
+
                   ]
 }
