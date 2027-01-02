@@ -283,11 +283,19 @@
                         <div class="text-[10px] sm:text-[11px] text-slate-400 font-bold uppercase tracking-wider mt-0.5">PISTOLETY, KARABINY, STRZELBY</div>
                     </div>
                 </div>
+
+                <div class="tactical-panel p-4 sm:p-6 rounded border border-[#1A2A22] border-l-2 border-l-[#33925F] flex items-center gap-4">
+                    <div class="text-[#33925F] text-2xl sm:text-3xl shrink-0"><i class="fa-solid fa-compass"></i></div>
+                    <div>
+                        <div class="text-[#33925F] font-tactical text-xl sm:text-2xl font-bold leading-tight">CQB &amp; TEREN</div>
+                        <div class="text-[10px] sm:text-[11px] text-slate-400 font-bold uppercase tracking-wider mt-0.5">TCCC, ŁĄCZNOŚĆ I OFF-ROAD</div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- SAFETY & REGULATIONS SECTION (PRZED PAKIETAMI STRZELECKIMI, 4 ZAKŁADKI) -->
+    <!-- SAFETY & REGULATIONS SECTION -->
     <section id="regulamin" class="py-16 sm:py-24 bg-tactical-base border-b border-tactical-border no-print">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
@@ -304,16 +312,16 @@
 
             <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mb-8 border-b border-tactical-border pb-4">
                 <button type="button" onclick="switchRuleTab('general')" id="tab-btn-general" class="rule-tab-btn px-3 sm:px-5 py-2 sm:py-2.5 rounded font-tactical font-bold text-xs sm:text-sm uppercase tracking-wider bg-tactical-green text-white border border-tactical-greenAccent">
-                    1. Zasady Ogólne
+1. Zasady Ogólne
                 </button>
                 <button type="button" onclick="switchRuleTab('blos')" id="tab-btn-blos" class="rule-tab-btn px-3 sm:px-5 py-2 sm:py-2.5 rounded font-tactical font-bold text-xs sm:text-sm uppercase tracking-wider bg-tactical-card text-slate-400 hover:text-white border border-tactical-border">
-                    2. Zasada BLOS
+2. Zasada BLOS
                 </button>
                 <button type="button" onclick="switchRuleTab('commands')" id="tab-btn-commands" class="rule-tab-btn px-3 sm:px-5 py-2 sm:py-2.5 rounded font-tactical font-bold text-xs sm:text-sm uppercase tracking-wider bg-tactical-card text-slate-400 hover:text-white border border-tactical-border">
-                    3. Komendy
+3. Komendy
                 </button>
                 <button type="button" onclick="switchRuleTab('minors')" id="tab-btn-minors" class="rule-tab-btn px-3 sm:px-5 py-2 sm:py-2.5 rounded font-tactical font-bold text-xs sm:text-sm uppercase tracking-wider bg-tactical-card text-slate-400 hover:text-white border border-tactical-border">
-                    4. Niepełnoletni &amp; Własna Broń
+4. Niepełnoletni &amp; Własna Broń
                 </button>
             </div>
 
@@ -867,11 +875,19 @@
                         <div id="booking-payment-details" class="mt-3 p-3.5 rounded bg-tactical-dark/90 border border-tactical-border text-xs"></div>
                     </div>
 
-                    <div class="flex items-start gap-2.5 border-t border-tactical-border pt-4">
-                        <input type="checkbox" id="terms-check" required class="mt-0.5 accent-tactical-green shrink-0">
-                        <label for="terms-check" class="text-[11px] sm:text-xs text-slate-400">
-                            Oświadczam, że zapoznałem/am się z <a href="#regulamin" class="text-tactical-greenAccent underline">Regulaminem Strzelnicy Green-Wolf</a> i zobowiązuję się do przestrzegania zasad bezpieczeństwa.
-                        </label>
+                    <div class="space-y-2.5 border-t border-tactical-border pt-4">
+                        <div class="flex items-start gap-2.5">
+                            <input type="checkbox" id="terms-check" required class="mt-0.5 accent-tactical-green shrink-0">
+                            <label for="terms-check" class="text-[11px] sm:text-xs text-slate-400">
+                                Oświadczam, że zapoznałem/am się z <a href="#regulamin" class="text-tactical-greenAccent underline">Regulaminem Strzelnicy Green-Wolf</a> i zobowiązuję się do przestrzegania zasad bezpieczeństwa.
+                            </label>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <input type="checkbox" id="rodo-check" required class="mt-0.5 accent-tactical-green shrink-0">
+                            <label for="rodo-check" class="text-[11px] sm:text-xs text-slate-400">
+                                Przyjmuję do wiadomości informację o przetwarzaniu danych osobowych w celu obsługi rezerwacji zgodnie z <a href="polityka-prywatnosci.html" class="text-tactical-greenAccent underline">Polityką prywatności (RODO)</a>.
+                            </label>
+                        </div>
                     </div>
 
                     <button type="submit" class="w-full bg-tactical-green hover:bg-tactical-greenAccent text-white font-tactical font-bold text-sm sm:text-base tracking-wider uppercase py-3.5 sm:py-4 rounded border border-tactical-greenAccent transition-all shadow-lg flex items-center justify-center gap-2">
@@ -981,6 +997,13 @@
                                 <option value="card">Karta Płatnicza / Zbliżeniowa online</option>
                             </select>
                             <div id="voucher-payment-details" class="mt-3 p-3.5 rounded bg-tactical-dark/90 border border-tactical-border text-xs"></div>
+                        </div>
+
+                        <div class="flex items-start gap-2.5">
+                            <input type="checkbox" id="voucher-rodo-check" required class="mt-0.5 accent-tactical-green shrink-0">
+                            <label for="voucher-rodo-check" class="text-[11px] sm:text-xs text-slate-400">
+                                Akceptuję <a href="polityka-prywatnosci.html" class="text-tactical-greenAccent underline">Politykę prywatności</a> i przetwarzanie danych na potrzeby wystawienia vouchera.
+                            </label>
                         </div>
 
                         <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
@@ -1137,7 +1160,7 @@
             <div class="text-slate-500 text-[10px] sm:text-xs space-x-3">
                 <span>&copy; 2027 Strzelnica Green-Wolf. Wszelkie Prawa Zastrzeżone.</span>
                 <a href="#regulamin" class="hover:text-tactical-greenAccent underline">Regulamin</a>
-                <a href="polityka-prywatnosci.html" class="hover:text-tactical-greenAccent underline">Polityka prywatności (szablon)</a>
+                <a href="polityka-prywatnosci.html" class="hover:text-tactical-greenAccent underline">Polityka prywatności</a>
             </div>
             <div class="flex gap-5 text-slate-400 text-2xl">
                 <a href="https://www.facebook.com/profile.php?id=61591433002416" target="_blank" rel="noopener noreferrer" class="hover:text-tactical-greenAccent transition-colors" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
@@ -1161,7 +1184,8 @@
         const GW_CONFIG = {
             apiBaseUrl: '',
             mediaManifestUrl: 'media.json',
-            paymentProvider: 'p24_or_payu'
+            paymentProvider: 'p24_or_payu',
+            receiverPhone: '+48 663 822 714'
         };
 
         const PRICING = {
@@ -1239,7 +1263,6 @@
             return res.json();
         }
 
-        // Zakładki regulaminu
         function switchRuleTab(tabName) {
             const contents = document.querySelectorAll('.rule-tab-content');
             contents.forEach(el => el.classList.add('hidden'));
@@ -1260,7 +1283,6 @@
             }
         }
 
-        // Galeria
         let currentCategoryKey = '';
         let currentPhotoIndex = 0;
         let lightboxStepDir = 1;
@@ -1346,7 +1368,6 @@
             else showPrevImage();
         }, { passive: true });
 
-        // Data, ceny, nawigacja
         const dateInput = document.getElementById('booking-date');
         function setDefaultTomorrowDate() {
             if (!dateInput) return;
@@ -1458,7 +1479,6 @@
             const invalid = val && !phoneRegex.test(val);
             phoneInput.classList.toggle('border-red-500', invalid);
             phoneError?.classList.toggle('hidden', !invalid);
-            updatePaymentUI();
         });
 
         const vPaySelect = document.getElementById('voucher-payment-method');
@@ -1467,10 +1487,9 @@
         const bPayDetails = document.getElementById('booking-payment-details');
 
         function renderPaymentDetails(prefix, method) {
-            const phoneVal = phoneInput?.value.trim() || '+48 663 822 714';
             if (method === 'cash') return `<div class="text-slate-300"><i class="fa-solid fa-money-bill-wave text-tactical-greenAccent mr-1"></i> Płatność gotówką w kasie obiektowej przed rozpoczęciem strzelania.</div>`;
-            if (method === 'blik_phone') return `<div class="space-y-2"><div class="flex items-center gap-2">${blikLogoImg}<span class="text-slate-200 font-semibold">Przelew BLIK na telefon:</span></div><div class="text-tactical-greenAccent font-mono text-sm font-bold bg-tactical-base px-3 py-1.5 rounded border border-tactical-border inline-block">${phoneVal}</div></div>`;
-            if (method === 'blik_code') return `<div class="space-y-2"><div class="flex items-center gap-2 mb-1">${blikLogoImg}<label for="${prefix}-blik-code" class="block text-slate-200 font-semibold">Wprowadź 6-cyfrowy kod BLIK:</label></div><input id="${prefix}-blik-code" type="text" inputmode="numeric" maxlength="6" pattern="\\d{6}" placeholder="123456" class="w-48 bg-tactical-base border border-tactical-border focus:border-tactical-greenAccent rounded px-3 py-1.5 text-center font-mono text-base tracking-widest text-white focus:outline-none"><div id="${prefix}-blik-error" class="hidden text-red-400 text-[11px]">Wpisz dokładnie 6 cyfr kodu BLIK.</div></div>`;
+            if (method === 'blik_phone') return `<div class="space-y-2"><div class="flex items-center gap-2">${blikLogoImg}<span class="text-slate-200 font-semibold">Przelew BLIK na telefon odbiorcy (Green-Wolf):</span></div><div class="text-tactical-greenAccent font-mono text-sm font-bold bg-tactical-base px-3 py-1.5 rounded border border-tactical-border inline-block">${GW_CONFIG.receiverPhone}</div></div>`;
+            if (method === 'blik_code') return `<div class="space-y-2"><div class="flex items-center gap-2 mb-1">${blikLogoImg}<label for="${prefix}-blik-code" class="block text-slate-200 font-semibold">Wprowadź 6-cyfrowy kod BLIK:</label></div><input id="${prefix}-blik-code" type="text" inputmode="numeric" maxlength="6" pattern="\\d{6}" placeholder="123456" autocomplete="off" class="w-48 bg-tactical-base border border-tactical-border focus:border-tactical-greenAccent rounded px-3 py-1.5 text-center font-mono text-base tracking-widest text-white focus:outline-none"><div id="${prefix}-blik-error" class="hidden text-red-400 text-[11px]">Wpisz dokładnie 6 cyfr kodu BLIK.</div></div>`;
             if (method === 'transfer') return `<div class="space-y-2"><div class="flex items-center gap-2 mb-1">${transferLogoImg}<span class="text-slate-200 font-semibold">Szybki Przelew Internetowy (Przelewy24)</span></div><div class="text-slate-300 text-xs">Zostaniesz przekierowany do operatora po kliknięciu przycisku.</div></div>`;
             return `<div class="space-y-2"><div class="flex items-center gap-3 mb-1">${cardLogosImg}<span class="text-slate-200 font-semibold">Karta Płatnicza (przekierowanie do bramki)</span></div><div class="text-slate-300 text-xs">Dane karty podajesz wyłącznie na szyfrowanej stronie operatora.</div></div>`;
         }
@@ -1533,10 +1552,16 @@
             loading.classList.add('hidden');
             confirmBtn.disabled = false;
 
-            document.getElementById('modal-payment-logo').innerHTML =
-                method.startsWith('blik') ? blikLogoImg : (method === 'transfer' ? transferLogoImg : cardLogosImg);
-            document.getElementById('modal-title').textContent = 'Płatność Online';
-            document.getElementById('modal-desc').textContent = description;
+            const logoContainer = document.getElementById('modal-payment-logo');
+            logoContainer.innerHTML = '';
+            const temp = document.createElement('div');
+            temp.innerHTML = method.startsWith('blik') ? blikLogoImg : (method === 'transfer' ? transferLogoImg : cardLogosImg);
+            while (temp.firstChild) logoContainer.appendChild(temp.firstChild);
+
+            document.getElementById('modal-title').textContent = GW_CONFIG.apiBaseUrl ? 'Płatność Online' : 'Podgląd Płatności (Demo)';
+            document.getElementById('modal-desc').textContent = GW_CONFIG.apiBaseUrl
+                ? description
+                : `${description} — tryb demonstracyjny (brak podpiętej bramki płatności; weryfikacja w kasie).`;
             document.getElementById('modal-amount').textContent = `Kwota do zapłaty: ${amountPln} PLN`;
 
             modal.classList.remove('hidden');
@@ -1580,7 +1605,12 @@
             list.forEach((item) => {
                 const li = document.createElement('li');
                 li.className = 'flex items-center gap-2';
-                li.innerHTML = `<i class="fa-solid fa-check text-[#33925F] text-xs"></i> <span>${item}</span>`;
+                const icon = document.createElement('i');
+                icon.className = 'fa-solid fa-check text-[#33925F] text-xs';
+                const span = document.createElement('span');
+                span.textContent = item;
+                li.appendChild(icon);
+                li.appendChild(span);
                 featuresList.appendChild(li);
             });
 
@@ -1592,6 +1622,7 @@
 
         voucherForm?.addEventListener('submit', async (event) => {
             event.preventDefault();
+            if (!voucherForm.checkValidity()) { voucherForm.reportValidity(); return; }
             const selectedValue = voucherType.value;
             const isAmount = selectedValue === 'Voucher kwotowy';
             const amount = Number(voucherAmount.value);
@@ -1606,7 +1637,9 @@
             const recipient = document.getElementById('voucher-recipient').value.trim();
             const from = document.getElementById('voucher-from').value.trim();
             const message = document.getElementById('voucher-message').value.trim();
-            const blikCode = method === 'blik_code' ? document.getElementById('v-blik-code')?.value.trim() : undefined;
+            const blikInput = method === 'blik_code' ? document.getElementById('v-blik-code') : null;
+            const blikCode = blikInput?.value.trim();
+            if (blikInput) blikInput.value = '';
 
             const payload = {
                 recipient,
@@ -1646,7 +1679,7 @@
             openGateway(method, total, selectedValue, () => {
                 renderVoucherPreview({
                     code: generateVoucherCode(),
-                    statusText: 'OPŁACONY — DO REALIZACJI',
+                    statusText: 'PODGLĄD — DO WERYFIKACJI W KASIE',
                     recipient,
                     pkg: selectedValue,
                     total,
@@ -1677,6 +1710,9 @@
 
             const pkgName = resolveBookingPackageKey(bookingSelect.value);
             const { total, extraKeys } = calculateTotal(PRICING.packages[pkgName] || 0, 'b');
+            const blikInput = method === 'blik_code' ? document.getElementById('b-blik-code') : null;
+            const blikCode = blikInput?.value.trim();
+            if (blikInput) blikInput.value = '';
 
             const payload = {
                 name: document.getElementById('booking-name').value.trim(),
@@ -1686,12 +1722,15 @@
                 packageName: pkgName,
                 extras: extraKeys,
                 paymentMethod: method,
-                blikCode: method === 'blik_code' ? document.getElementById('b-blik-code')?.value.trim() : undefined
+                blikCode
             };
 
             const finalizeBooking = (customMsg) => {
                 const textEl = document.getElementById('booking-success-text');
-                if (textEl && customMsg) textEl.textContent = customMsg;
+                const defaultMsg = GW_CONFIG.apiBaseUrl
+                    ? 'Dziękujemy. Rezerwacja została zarejestrowana w systemie.'
+                    : 'Podgląd zgłoszenia gotowy (brak podpiętego backendu). Potwierdź termin telefonicznie: +48 663 822 714.';
+                if (textEl) textEl.textContent = customMsg || defaultMsg;
                 document.getElementById('booking-success')?.classList.remove('hidden');
                 form.reset();
                 setDefaultTomorrowDate();
