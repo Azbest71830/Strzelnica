@@ -1015,9 +1015,9 @@
                         </div>
 
                         <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
-                            <button type="submit" class="flex-1 bg-tactical-green hover:bg-tactical-greenAccent text-white font-tactical font-bold text-xs sm:text-sm tracking-wider uppercase py-3 rounded border border-tactical-greenAccent transition">
-                                <i class="fa-solid fa-ticket mr-1.5"></i> Opłać &amp; Wygeneruj
-                            </button>
+                                <button type="submit" class="flex-1 bg-tactical-green hover:bg-tactical-greenAccent text-white font-tactical font-bold text-xs sm:text-sm tracking-wider uppercase py-3 rounded border border-tactical-greenAccent transition">
+                                    <i class="fa-solid fa-ticket mr-1.5"></i> Wygeneruj projekt vouchera
+                                </button>
                             <button id="voucher-print" type="button" disabled class="flex-1 bg-tactical-border hover:bg-tactical-green text-white font-tactical font-bold text-xs sm:text-sm tracking-wider uppercase py-3 rounded border border-tactical-border transition disabled:opacity-40 disabled:cursor-not-allowed">
                                 <i class="fa-solid fa-print mr-1.5"></i> Drukuj Voucher
                             </button>
@@ -1684,17 +1684,15 @@
                 }
             }
 
-            openGateway(method, total, selectedValue, () => {
-                renderVoucherPreview({
-                    code: generateVoucherCode(),
-                    statusText: 'PODGLĄD — DO WERYFIKACJI W KASIE',
-                    recipient,
-                    pkg: selectedValue,
-                    total,
-                    from,
-                    message,
-                    selectedExtras
-                });
+            renderVoucherPreview({
+                code: generateVoucherCode(),
+                statusText: 'PROJEKT — DO OPŁACENIA W KASIE',
+                recipient,
+                pkg: selectedValue,
+                total,
+                from,
+                message,
+                selectedExtras
             });
         });
 
