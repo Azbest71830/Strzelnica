@@ -866,12 +866,12 @@
                     <div class="border-t border-tactical-border pt-4">
                         <label for="booking-payment-method" class="block text-xs font-tactical font-bold text-tactical-greenAccent uppercase tracking-wider mb-2"><i class="fa-solid fa-wallet mr-1"></i> Formuła Płatności *</label>
                         <select id="booking-payment-method" required class="w-full bg-tactical-dark border border-tactical-border focus:border-tactical-greenAccent rounded px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm text-white focus:outline-none transition">
-                            <option value="cash">Gotówka na miejscu w kasie</option>
-                            <option value="blik_phone">BLIK — Przelew na telefon online</option>
-                            <option value="blik_code">BLIK — Kod 6-cyfrowy online</option>
-                            <option value="transfer">Szybki Przelew Internetowy</option>
-                            <option value="card">Karta Płatnicza / Zbliżeniowa online</option>
-                        </select>
+                                <option value="cash">Gotówka na miejscu w kasie</option>
+                                <option value="blik_phone">BLIK — Przelew na telefon (po kontakcie)</option>
+                                <option value="blik_code">BLIK — Kod 6-cyfrowy (do uzgodnienia)</option>
+                                <option value="transfer">Szybki Przelew Internetowy (do uzgodnienia)</option>
+                                <option value="card">Karta Płatnicza / Zbliżeniowa (w kasie / po wpięciu bramki)</option>
+                            </select>
                         <div id="booking-payment-details" class="mt-3 p-3.5 rounded bg-tactical-dark/90 border border-tactical-border text-xs"></div>
                     </div>
 
@@ -895,9 +895,17 @@
                     </button>
                 </form>
 
-                <div id="booking-success" class="hidden mt-6 p-4 rounded bg-tactical-greenDark/90 border border-tactical-greenAccent text-tactical-textBright text-center font-tactical text-xs sm:text-sm">
+               <div id="booking-success" class="hidden mt-6 p-4 rounded bg-tactical-greenDark/90 border border-tactical-greenAccent text-tactical-textBright text-center font-tactical text-xs sm:text-sm">
                     <i class="fa-solid fa-circle-check text-tactical-greenAccent text-xl sm:text-2xl mb-1 block"></i>
-                    <span id="booking-success-text">Dziękujemy. Rezerwacja została zarejestrowana w systemie.</span>
+                    <span id="booking-success-text">Zgłoszenie gotowe. Wyślij podsumowanie na WhatsApp lub zadzwoń: +48 663 822 714.</span>
+                    <div id="booking-share-actions" class="hidden mt-3 flex flex-col sm:flex-row gap-2.5">
+                        <button type="button" id="copy-booking-btn" class="flex-1 bg-tactical-dark hover:bg-tactical-border text-white font-tactical font-bold text-xs uppercase tracking-wider py-2.5 rounded border border-tactical-greenAccent/50">
+                            <i class="fa-solid fa-copy mr-1"></i> Kopiuj treść zgłoszenia
+                        </button>
+                        <a id="wa-booking-btn" target="_blank" rel="noopener noreferrer" class="flex-1 bg-tactical-green hover:bg-tactical-greenAccent text-white font-tactical font-bold text-xs uppercase tracking-wider py-2.5 rounded border border-tactical-greenAccent text-center">
+                            <i class="fa-brands fa-whatsapp mr-1"></i> Wyślij na WhatsApp
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1705,13 +1713,12 @@
             }
             if (!form.checkValidity()) { form.reportValidity(); return; }
 
-            const method = bPaySelect.value;
-            if (!validateBlikIfNeeded('b', method)) return;
+const method = bPaySelect.value;
 
             const pkgName = resolveBookingPackageKey(bookingSelect.value);
             const { total, extraKeys } = calculateTotal(PRICING.packages[pkgName] || 0, 'b');
             const blikInput = method === 'blik_code' ? document.getElementById('b-blik-code') : null;
-            const blikCode = blikInput?.value.trim();
+            const blikCode = blikInput?.value.trim() || '';
             if (blikInput) blikInput.value = '';
 
             const payload = {
@@ -1725,12 +1732,44 @@
                 blikCode
             };
 
+            const paymentLabels = {
+                cash: 'gotówka w kasie',
+                blik_phone: 'BLIK na telefon (po kontakcie)',
+                blik_code: blikCode ? `kod BLIK ${blikCode} (do uzgodnienia)` : 'kod BLIK (do uzgodnienia)',
+                transfer: 'przelew internetowy (do uzgodnienia)',
+                card: 'karta / zbliżeniowo (w kasie lub po wpięciu bramki)'
+            };
+
+            const shareText = [
+                'Rezerwacja Green-Wolf',
+                `Osoba: ${payload.name} (${payload.phone})`,
+                `Termin: ${payload.date}, ${payload.time}`,
+                `Pakiet: ${payload.packageName}`,
+                `Dodatki: ${payload.extras.length ? payload.extras.join(', ') : 'brak'}`,
+                `Szacowana kwota: ${total} PLN (${paymentLabels[method] || method})`
+            ].join('\n');
+
             const finalizeBooking = (customMsg) => {
                 const textEl = document.getElementById('booking-success-text');
                 const defaultMsg = GW_CONFIG.apiBaseUrl
                     ? 'Dziękujemy. Rezerwacja została zarejestrowana w systemie.'
-                    : 'Podgląd zgłoszenia gotowy (brak podpiętego backendu). Potwierdź termin telefonicznie: +48 663 822 714.';
+                    : 'Zgłoszenie gotowe! Wyślij je na WhatsApp, skopiuj lub potwierdź telefonicznie: +48 663 822 714.';
                 if (textEl) textEl.textContent = customMsg || defaultMsg;
+
+                const shareWrap = document.getElementById('booking-share-actions');
+                const waBtn = document.getElementById('wa-booking-btn');
+                const copyBtn = document.getElementById('copy-booking-btn');
+                if (waBtn) waBtn.href = `https://wa.me/48663822714?text=${encodeURIComponent(shareText)}`;
+                if (copyBtn) {
+                    copyBtn.onclick = () => {
+                        navigator.clipboard?.writeText(shareText).then(() => {
+                            copyBtn.textContent = 'Skopiowano!';
+                            setTimeout(() => { copyBtn.innerHTML = '<i class="fa-solid fa-copy mr-1"></i> Kopiuj treść zgłoszenia'; }, 1800);
+                        });
+                    };
+                }
+                shareWrap?.classList.remove('hidden');
+
                 document.getElementById('booking-success')?.classList.remove('hidden');
                 form.reset();
                 setDefaultTomorrowDate();
@@ -1755,8 +1794,7 @@
                 }
             }
 
-            if (method === 'cash') finalizeBooking();
-            else openGateway(method, total, pkgName, () => finalizeBooking());
+            finalizeBooking();
         }
     </script>
 </body>
